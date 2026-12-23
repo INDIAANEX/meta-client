@@ -1,0 +1,67 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Meta Client</title>
+<meta name="claude:search" content="Website for Meta Client, an unofficial Fabric client for Minecraft Java 1.21.11. It has a clickable HUD preview, a feature list and Windows install steps.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0c1d;--card:#171930;--ink:#eef0ff;--dim:#a6a9c8;--a:#7c6cff;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b0c1d;--card:#171930;--ink:#eef0ff;--dim:#a6a9c8;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b0c1d;--card:#171930;--ink:#eef0ff;--dim:#a6a9c8;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:52rem;margin:auto;padding:2rem 1.25rem}
+h1,h2{font-family:'Chakra Petch',system-ui,sans-serif;line-height:1.15}h1{font-size:clamp(2.6rem,10vw,4.5rem);margin:.2em 0}
+p{color:var(--dim);max-width:36rem}
+.screen{position:relative;height:17rem;border-radius:14px;overflow:hidden;background:radial-gradient(1px 1px at 20% 30%,#fff,transparent 2px) 0 0/90px 70px,radial-gradient(circle at 88% 115%,#2f6fb0 0 30%,#6c8fd055 34%,transparent 44%),#05061a}
+#hud{position:absolute;top:12px;left:12px;display:grid;gap:6px;justify-items:start}
+#hud span{background:#0e0e16cc;color:#fff;border-radius:8px;padding:3px 10px 3px 8px;border-left:3px solid var(--a);font:13px ui-monospace,monospace;transition:opacity .28s,transform .28s}
+#hud span.off{opacity:0;transform:translateX(-14px)}
+button,.dl{font:inherit;border:0;border-radius:99px;padding:.4rem 1rem;background:var(--card);color:var(--ink);cursor:pointer;transition:transform .15s}
+button:hover{transform:translateY(-2px)}button[aria-pressed=true],.dl{background:var(--a);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.sw{width:2rem;height:2rem;padding:0}
+dt{font-weight:700;margin-top:1rem}dd{margin:0;color:var(--dim)}
+</style>
+<main>
+<h1>Meta Client</h1>
+<p>A Fabric client for Minecraft Java 1.21.11 with a movable HUD, PvP readouts and a one-click Windows installer.</p>
+<div id="get"></div>
+<h2>Try the HUD</h2>
+<div class="screen"><div id="hud"></div></div>
+<div class="row" id="toggles"></div>
+<div class="row" id="colors" aria-label="Accent color"></div>
+<p>This is a browser preview with sample numbers.</p>
+<h2>What’s in it</h2>
+<dl>
+<dt>PvP readouts</dt><dd>Combo, hit distance, attack cooldown, item counters, crosshair dot and hearts above visible players.</dd>
+<dt>HUD</dt><dd>FPS, memory, ping, coordinates, direction, CPS, keystrokes, armor and potions. Drag them where you want.</dd>
+<dt>Comfort</dt><dd>Zoom, toggle sprint, toggle sneak and Potato mode for flat textures and lower graphics.</dd>
+<dt>Performance</dt><dd>The installer adds Sodium, Lithium, FerriteCore, Entity Culling and ImmediatelyFast, each made by its own authors.</dd>
+</dl>
+<h2>Install on Windows</h2>
+<ol>
+<li>Open the official Minecraft Launcher once, then close it.</li>
+<li>Extract the Meta Client zip.</li>
+<li>Double-click INSTALL.</li>
+<li>Open the launcher and play Meta Client.</li>
+</ol>
+<p>You need your own copy of Minecraft: Java Edition. Some servers restrict features such as health indicators, so check their rules.</p>
+<p><small>Unofficial. Not approved by or associated with Mojang or Microsoft.</small></p>
+</main>
+<script>
+const DOWNLOAD_URL = "https://github.com/INDIAANEX/meta-client/releases/download/v1.1.0/MetaClient.zip";
+const get = document.getElementById("get");
+if (DOWNLOAD_URL) { const a = document.createElement("a"); a.className = "dl"; a.href = DOWNLOAD_URL; a.textContent = "Download Meta Client"; get.append(a); }
+else get.innerHTML = "<p><strong>The download isn’t posted yet.</strong></p>";
+[["FPS","240 FPS"],["Ping","Ping 32 ms"],["Coordinates","XYZ 128 71 -340"],["Hearts","Hearts 9.5 / 10"],["Totems","Totems 3"]].forEach(([name, text]) => {
+  const s = document.createElement("span"); s.textContent = text; document.getElementById("hud").append(s);
+  const b = document.createElement("button"); b.textContent = name; b.setAttribute("aria-pressed", "true");
+  b.onclick = () => b.setAttribute("aria-pressed", String(!s.classList.toggle("off")));
+  document.getElementById("toggles").append(b);
+});
+[["Violet","#7c6cff"],["Teal","#16a58c"],["Pink","#e04f70"],["Amber","#c98200"]].forEach(([name, hex]) => {
+  const b = document.createElement("button"); b.className = "sw"; b.style.background = hex; b.setAttribute("aria-label", name);
+  b.onclick = () => document.documentElement.style.setProperty("--a", hex);
+  document.getElementById("colors").append(b);
+});
+</script>
