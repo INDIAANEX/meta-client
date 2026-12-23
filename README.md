@@ -12,7 +12,7 @@ An unofficial Fabric client for Minecraft: Java Edition 1.21.11.
 ## Install (Windows)
 1. Open the official Minecraft Launcher once, then close it.
 2. Download and extract this project.
-3. Double-click `BUILD-AND-INSTALL.bat`.
+3. Double-click `INSTALL.bat`.
 4. Open the launcher and play **Meta Client**.
 
 ## Controls
